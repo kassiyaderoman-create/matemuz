@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MatemUz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a friendly teacher at the board, clear and calm
+   IDEA a school classroom blackboard in a wooden frame, everything written in coloured chalk
+   PICTURE chalk doodles of triangles, parabolas and sums across the board, a wooden ledge with chalk and eraser
+   COLOUR board green #1f3229, chalk white, yellow, pink, blue, orange, mint; wood brown frame
+   TYPE Cabin Sketch logo, Patrick Hand display, Nunito text
+   LAYOUT laptop: board hero, chalk-outlined section tiles; phone: one column */
+:root{color-scheme:dark;--board:#1f3229;--board2:#263d31;--ink:#f3f0e6;--mute:#bcc7b8;--line:rgba(243,240,230,.22);--y:#ffd866;--p:#ff9ec4;--b:#8fd0ff;--o:#ffb070;--g:#a8e6a1;--l:#c9b3ff;--r:#ff8a8a;--wood:#7a5330;--wood2:#4a311b;--dark:#1b2a22}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:90px}
+body{background:var(--board);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Patrick Hand",Nunito,cursive;font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,5.5vw,56px);margin:0 0 10px;color:var(--ink)}
+h2{font-size:clamp(28px,3.4vw,34px);margin:34px 0 10px;color:var(--y)}
+h3{font-size:24px;margin:22px 0 6px;color:var(--b)}
+a{color:var(--b)}
+p,li{max-width:72ch}
+b,strong{color:#fff}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{position:sticky;top:0;z-index:10;background:var(--wood2);border-bottom:6px solid var(--wood);box-shadow:0 2px 0 #0004}
+.top{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px) 4px;max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:700 28px "Cabin Sketch",cursive;flex:none}
+.logo i{font-style:normal;color:var(--y)}
+.srch{position:relative;margin-left:auto;width:min(340px,100%)}
+.srch input{width:100%}
+.res{position:absolute;right:0;left:0;top:calc(100% + 6px);background:var(--board2);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0008;max-height:60vh;overflow:auto;display:none}
+.res a{display:block;padding:10px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.res a:hover,.res a:focus{background:var(--board)}
+.res small{color:var(--mute)}
+nav{display:flex;gap:2px;overflow-x:auto;padding:0 max(5vw,16px) 8px;max-width:1280px;margin:0 auto;scrollbar-width:thin}
+nav a{flex:none;padding:6px 11px;text-decoration:none;color:#e9dcc8;font-weight:700;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover{color:#fff}
+nav a.on{color:var(--y);border-bottom-color:var(--y)}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=text],input[type=number],input[type=search],select,textarea{background:rgba(0,0,0,.22);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+option{background:var(--board)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button,.btn{min-height:44px;padding:9px 18px;border-radius:10px;border:0;background:var(--y);color:var(--dark);font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:hover,.btn:hover{filter:brightness(1.08)}
+button:disabled{opacity:.4;cursor:default}
+input[type=range]{width:100%;accent-color:var(--y);min-height:32px;padding:0;background:none;border:0}
+.hero{padding-bottom:0;position:relative}
+.hero p{font-size:19px;margin:0 0 8px;color:var(--mute)}
+.doodle{display:block;width:100%;height:250px;margin-top:10px}
+.ledge{height:22px;background:linear-gradient(var(--wood),var(--wood2));border-top:3px solid #9a6e43;position:relative}
+.ledge svg{position:absolute;bottom:14px;right:8vw;width:190px;height:34px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:18px}
+.tile{position:relative;border:2.5px solid var(--c);border-radius:8px;padding:16px 18px 18px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:4px;min-height:172px;background:color-mix(in srgb,var(--c) 9%,transparent);transition:transform .15s}
+.tile:nth-child(odd){transform:rotate(-.6deg)}.tile:nth-child(even){transform:rotate(.5deg)}
+.tile:hover{transform:rotate(0) translateY(-3px)}
+.tile .sym{font:44px/1 "Patrick Hand",cursive;color:var(--c);margin-bottom:auto}
+.tile b{font:400 27px/1.05 "Patrick Hand",cursive;color:var(--c)}
+.tile span{font-size:14.5px;line-height:1.35;color:var(--ink)}
+.tile small{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
+.card{border:2px dashed var(--line);border-radius:12px;padding:18px 20px;background:rgba(0,0,0,.08)}
+.card h3{margin-top:0}
+.big{font:clamp(38px,6vw,60px)/1.05 "Patrick Hand",cursive;color:var(--y)}
+.crumb{font-size:14.5px;color:var(--mute);margin-bottom:10px}
+.crumb a{color:var(--mute)}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13.5px;font-weight:800;border:1.5px solid var(--line);color:var(--ink);white-space:nowrap}
+.chip.ok{background:var(--g);color:var(--dark);border-color:transparent}
+.sechead{border-bottom:3px solid var(--c)}
+.sechead h1{color:var(--c)}
+.groups{columns:3 300px;column-gap:30px}
+.grp{break-inside:avoid;margin-bottom:24px}
+.grp h3{margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--c,var(--b));color:var(--c,var(--b))}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.grp li a{font-weight:700;text-decoration:none;color:var(--ink)}
+.grp li a:hover{color:var(--y)}
+.tool{border:2px solid var(--line);border-radius:14px;padding:18px;margin:20px 0;display:grid;gap:18px;background:rgba(0,0,0,.14)}
+@media(min-width:760px){.tool.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+.ctrl{display:grid;gap:12px}
+.ctrl label{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.ctrl label output{font-family:"Patrick Hand",cursive;color:var(--y);font-size:22px;line-height:1}
+.flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px 14px}
+.tool.two .flds{grid-template-columns:minmax(0,1fr)}
+.fld{display:grid;gap:4px;align-content:start}
+.tout{font-size:17px}
+.tout .big{font-size:clamp(32px,5vw,46px)}
+.tout table{margin-top:8px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.gl{stroke:rgba(243,240,230,.09)}
+.ax{stroke:var(--ink);stroke-width:1.6}
+.tk{font-size:12px;fill:var(--mute);paint-order:stroke;stroke:var(--board);stroke-width:4px}
+.lbl{font:16px "Patrick Hand",cursive;fill:var(--ink);paint-order:stroke;stroke:var(--board);stroke-width:4px}
+.note{border-left:5px solid var(--o);background:rgba(255,176,112,.09);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0;max-width:74ch}
+.ex{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;max-width:74ch}
+.ex>b:first-child{color:var(--g)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-weight:800;line-height:1.1;margin:0 3px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.formula{font:clamp(30px,4.5vw,40px)/1.2 "Patrick Hand",cursive;color:var(--y);margin:10px 0}
+pre.col{font:600 22px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);margin:6px 0;overflow-x:auto}
+pre.col .c{color:var(--p)}
+.quiz{margin-top:34px;border:2.5px solid var(--y);border-radius:14px;padding:18px 20px}
+.quiz h2{margin-top:0}
+.q{margin:14px 0 18px}
+.q p{font-weight:800;margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:transparent;color:var(--ink);border:2px solid var(--line);font-weight:700}
+.opts button.right{background:var(--g);color:var(--dark);border-color:var(--g)}
+.opts button.wrong{background:var(--r);color:var(--dark);border-color:var(--r)}
+.why{margin:8px 0 0;color:var(--mute);font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}
+table.mt{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mt td,.mt th{min-width:40px;height:38px;padding:4px 8px;text-align:center;border:1px solid var(--line);font-weight:700}
+.mt th{color:var(--y)}
+.mt.click td{cursor:pointer}
+.mt td.hl{background:rgba(255,216,102,.16)}
+.mt td.sel{background:var(--y);color:var(--dark)}
+.mt td.yes{color:var(--g)}.mt td.no{color:var(--r)}
+.scroll{overflow-x:auto}
+.sieve{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:520px}
+.sieve span{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);font-weight:800;font-size:15px}
+.sieve span.x{color:var(--mute);text-decoration:line-through;opacity:.4}
+.sieve span.p{background:var(--g);color:var(--dark);border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bars div{display:grid;grid-template-columns:minmax(3em,auto) minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:4px 0}
+.bars span:first-child{text-align:right;font-weight:800}
+.bars i{display:block;height:22px;border-radius:4px;background:var(--b)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px}
+.stats div{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.stats b{display:block;font:30px "Patrick Hand",cursive;color:var(--y);white-space:nowrap}
+.pgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:min(260px,100%)}
+.pgrid i{aspect-ratio:1;border-radius:3px;border:1px solid var(--line)}
+.pgrid i.on{background:var(--o);border-color:var(--o)}
+.c4{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;border:3px solid var(--wood);background:var(--wood2);padding:10px;border-radius:14px;width:min(460px,100%)}
+.c4 button{aspect-ratio:1;border-radius:50%;padding:0;min-height:0;background:var(--board);border:0}
+.c4 button.p1{background:var(--p)}
+.c4 button.p2{background:var(--y)}
+.c4 button.win{outline:4px solid #fff;outline-offset:-4px}
+.ws{display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:10px 24px;font:24px "Patrick Hand",cursive;font-variant-numeric:tabular-nums}
+.ws div{padding:6px 0;border-bottom:1px dashed var(--line);white-space:nowrap}
+.ws em{font-style:normal;color:var(--p)}
+.dict dt{font:26px "Patrick Hand",cursive;color:var(--y);margin-top:14px}
+.dict dd{margin:2px 0 0;max-width:72ch}
+details{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:800;color:var(--y)}
+.race{display:grid;gap:12px;justify-items:start}
+.race .qn{font:clamp(44px,8vw,70px)/1 "Patrick Hand",cursive;color:var(--y);white-space:nowrap}
+.race input{width:8em;font-size:22px}
+.prog{height:12px;border-radius:999px;border:1.5px solid var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--g)}
+.ill{width:100%;max-width:640px;height:auto;display:block;margin:14px 0}
+footer{background:var(--wood2);border-top:6px solid var(--wood);color:#e9dcc8;margin-top:40px}
+footer a{color:#fff}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px}
+@media(max-width:600px){body{font-size:16px}.mt td,.mt th{min-width:28px;height:32px;padding:2px 4px;font-size:13px}.top{flex-wrap:wrap}.srch{width:100%;order:3}.doodle{height:170px}.ledge svg{right:16px;width:130px}}
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.tp{display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700;font-size:15px}
+.tp small{color:var(--mute);font-weight:600}
+.tp:has(input:checked){border-color:var(--y);background:rgba(255,216,102,.12)}
+.tp input{accent-color:var(--y);width:18px;height:18px}
+code{overflow-wrap:anywhere;color:var(--b)}
+body.proj header,body.proj footer,body.proj .crumb,body.proj .pn{display:none}
+body.proj{font-size:22px}
+body.proj .wrap{max-width:1500px}
+body.proj h1{font-size:68px}
+body.proj #projb{position:fixed;top:12px;right:12px;z-index:20;background:var(--board)}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="#bosh">Matem<i>Uz</i></a>
+    <div class="srch"><input type="search" id="q" placeholder="Mavzu yoki atama qidiring…" aria-label="Qidiruv" autocomplete="off"><div class="res" id="res"></div></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"><p class="band">Yuklanmoqda…</p></main>
+<footer class="band">
+  <div class="wrap foot">
+    <div><b style="font:700 26px 'Cabin Sketch',cursive">MatemUz</b><p>Matematika oson tilda: darslar, interaktiv vositalar, o'yinlar, boshqotirmalar va mashq varaqlari. 1-sinfdan 11-sinfgacha.</p></div>
+    <div><b>Bo'limlar</b><p><a href="#mundarija">Mundarija</a> · <a href="#sonlar">Sonlar</a> · <a href="#algebra">Algebra</a> · <a href="#geometriya">Geometriya</a> · <a href="#malumotlar">Ma'lumotlar</a> · <a href="#olchovlar">O'lchovlar</a></p></div>
+    <div><b>Foydali</b><p><a href="#oqituvchi">O'qituvchilar uchun</a> · <a href="#mashqlar">Mashq varaqlari</a> · <a href="#lugat">Lug'at</a> · <a href="#oyinlar">O'yinlar</a></p></div>
+  </div>
+  <p class="wrap" style="margin-top:18px;color:#c9b79e;font-size:14px">© 2026 MatemUz</p>
+</footer>
+<script>
+/* ---------- shared helpers (used by lesson files) ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(x,d=2)=>{if(!isFinite(x))return"—";const k=10**d;return(Math.round(x*k)/k).toLocaleString("ru-RU",{maximumFractionDigits:d}).replace("-","−")};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const E=t=>`<div class="ex"><b>Misol:</b> ${t}</div>`;
+const N=t=>`<div class="note">${t}</div>`;
+const TOOL=`<div id="tool" class="tool"></div>`;
+const W=["nol","bir","ikki","uch","to'rt","besh","olti","yetti","sakkiz","to'qqiz","o'n","o'n bir","o'n ikki"];
+const uzWords=n=>{n=Math.floor(Math.abs(n));if(n===0)return"nol";const B=["","bir","ikki","uch","to'rt","besh","olti","yetti","sakkiz","to'qqiz"],T=["","o'n","yigirma","o'ttiz","qirq","ellik","oltmish","yetmish","sakson","to'qson"],S=["","ming","million","milliard","trillion"];const three=x=>[Math.floor(x/100)?B[Math.floor(x/100)]+" yuz":"",T[Math.floor(x%100/10)],B[x%10]].filter(Boolean).join(" ");const parts=[];let i=0;while(n>0){const c=n%1000;if(c)parts.unshift(three(c)+(S[i]?" "+S[i]:""));n=Math.floor(n/1000);i++}return parts.join(" ")};
+const sup=n=>String(n).split("").map(d=>d==="-"?"⁻":"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("");
+const fig=(sel,draw)=>{const s=$(sel);const ro=new ResizeObserver(()=>{if(!s.isConnected){ro.disconnect();return}draw(s)});ro.observe(s);return()=>{if(s.isConnected)draw(s)}};
+const L={};
+let done={};try{done=JSON.parse(localStorage.getItem("mz-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("mz-done",JSON.stringify(done))}catch(e){}};
+
+/* generic plot: P={xr,yr,fns:v=>[[f,colour]],extra:(v,X,Y,W,H)=>svg} */
+const plot=(s,P,v)=>{const Wd=s.clientWidth,H=s.clientHeight;if(!Wd)return;const xr=typeof P.xr==="function"?P.xr(v):P.xr,yr=typeof P.yr==="function"?P.yr(v):P.yr,p=26,X=x=>p+(x-xr[0])/(xr[1]-xr[0])*(Wd-2*p),Y=y=>H-p-(y-yr[0])/(yr[1]-yr[0])*(H-2*p);
+ const nice=(span,n)=>{const r=span/n,m=10**Math.floor(Math.log10(r)),f=r/m;return(f<1.5?1:f<3?2:f<7?5:10)*m};
+ const sx=nice(xr[1]-xr[0],Wd<520?5:10),sy=nice(yr[1]-yr[0],H<320?5:8),cl=(a,lo,hi)=>Math.max(lo,Math.min(hi,a)),x0=X(cl(0,xr[0],xr[1])),y0=Y(cl(0,yr[0],yr[1]));
+ let g=`<defs><clipPath id="pc"><rect x="${p}" y="${p}" width="${Wd-2*p}" height="${H-2*p}"/></clipPath></defs>`;
+ for(let x=Math.ceil(xr[0]/sx)*sx;x<=xr[1]+1e-9;x+=sx){g+=`<line class="gl" x1="${X(x)}" y1="${p}" x2="${X(x)}" y2="${H-p}"/>`;if(Math.abs(x)>1e-9)g+=`<text class="tk" x="${X(x)}" y="${cl(y0+16,p+12,H-4)}" text-anchor="middle">${fmt(x)}</text>`}
+ for(let y=Math.ceil(yr[0]/sy)*sy;y<=yr[1]+1e-9;y+=sy){g+=`<line class="gl" x1="${p}" y1="${Y(y)}" x2="${Wd-p}" y2="${Y(y)}"/>`;if(Math.abs(y)>1e-9)g+=`<text class="tk" x="${cl(x0-6,30,Wd)}" y="${Y(y)+4}" text-anchor="end">${fmt(y)}</text>`}
+ g+=`<line class="ax" x1="${p}" y1="${y0}" x2="${Wd-p}" y2="${y0}"/><line class="ax" x1="${x0}" y1="${p}" x2="${x0}" y2="${H-p}"/>`;
+ const pre=P.under?P.under(v,X,Y,Wd,H):"";g+=`<g clip-path="url(#pc)">${pre}`;
+ (P.fns?P.fns(v):[]).forEach(([f,c,dash])=>{let d="",pen=false;for(let i=0;i<=400;i++){const x=xr[0]+(xr[1]-xr[0])*i/400,y=f(x);if(!isFinite(y)||Math.abs(y)>1e6){pen=false;continue}const yy=Y(y);if(yy<-2000||yy>H+2000){pen=false;continue}d+=(pen?"L":"M")+X(x).toFixed(1)+","+yy.toFixed(1);pen=true}g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="7 6"':""}/>`});
+ g+="</g>"+(P.extra?P.extra(v,X,Y,Wd,H):"");s.innerHTML=g};
+
+/* generic tool: l.tool={in:[...],out:v=>html,plot:{...}} */
+const toolInit=l=>{const T=l.tool,box=$("#tool");if(!T||!box)return;
+ const ctl=a=>{const[id,lab,val]=a;if(a.length>=6)return`<label for="t_${id}">${lab} <output id="o_${id}"></output></label><input type="range" id="t_${id}" min="${a[3]}" max="${a[4]}" step="${a[5]}" value="${val}">`;if(Array.isArray(a[3]))return`<label for="t_${id}">${lab}</label><select id="t_${id}">${a[3].map(([v,t])=>`<option value="${v}"${String(v)===String(val)?" selected":""}>${t}</option>`).join("")}</select>`;if(a[3]==="text")return`<label for="t_${id}">${lab}</label><input type="text" id="t_${id}" value="${esc(val)}">`;return`<label for="t_${id}">${lab}</label><input type="number" step="any" id="t_${id}" value="${val}">`};
+ box.className="tool"+(T.plot?" two":"");
+ box.innerHTML=(T.plot?`<div class="fig"${T.h?` style="min-height:${T.h}px"`:""}><svg id="tp" role="img" aria-label="Grafik"></svg></div>`:"")+`<div class="ctrl"><div class="flds">${T.in.map(a=>`<div class="fld">${ctl(a)}</div>`).join("")}</div>${T.btn?`<div><button id="tbtn">${T.btn}</button></div>`:""}<div id="tout" class="tout" aria-live="polite"></div></div>`;
+ const vals=()=>{const v={};T.in.forEach(a=>{const e=$("#t_"+a[0]);v[a[0]]=(Array.isArray(a[3])&&typeof a[3][0][0]==="string")||a[3]==="text"?e.value:+e.value;if(a.length>=6)$("#o_"+a[0]).textContent=fmt(+e.value)});return v};
+ let rd=()=>{};if(T.plot)rd=fig("#tp",s=>plot(s,T.plot,vals()));
+ const up=()=>{const v=vals();let h;try{h=T.out(v)}catch(e){console.error(e);h="Qiymatlarni tekshiring."}$("#tout").innerHTML=h;rd()};
+ T.in.forEach(a=>{$("#t_"+a[0]).oninput=up});if(T.btn)$("#tbtn").onclick=up;up()};
+
+const raceHTML=`<div class="race" id="race"><p style="margin:0">10 ta savol. Javobni yozib, <b>Enter</b>ni bosing. Tez va to'g'ri bo'ling!</p><div class="qn" id="rq">7 × 8 = ?</div><div class="row"><input type="number" id="ra" inputmode="numeric" aria-label="Javob" disabled style="width:8em"><button id="rs">Boshlash</button></div><div class="row"><span class="chip">Savol: <b id="rn">0</b>/10</span><span class="chip">To'g'ri: <b id="rc">0</b></span><span class="chip">Vaqt: <b id="rt">0</b> s</span><span class="chip">Eng yaxshi: <b id="rb">—</b></span></div><p id="rmsg" style="margin:0;font-weight:800"></p></div>`;
+const raceInit=()=>{let qs=[],i=0,ok=0,t0=0,tm=null,best=null;try{best=+localStorage.getItem("mz-best")||null}catch(e){}
+ const show=()=>{$("#rb").textContent=best?fmt(best,1):"—"};show();
+ const next=()=>{if(i>=10){clearInterval(tm);const t=(performance.now()-t0)/1000;$("#ra").disabled=true;$("#rq").textContent="Tamom!";let m=`${ok}/10 to'g'ri, ${fmt(t,1)} soniyada.`;if(ok===10&&(!best||t<best)){best=t;try{localStorage.setItem("mz-best",t)}catch(e){}m+=" Yangi rekord!";show()}$("#rmsg").textContent=m;$("#rs").textContent="Yana o'ynash";return}
+  $("#rq").textContent=`${qs[i][0]} × ${qs[i][1]} = ?`;$("#rn").textContent=i+1;$("#ra").value="";$("#ra").focus()};
+ $("#rs").onclick=()=>{qs=Array.from({length:10},()=>[2+Math.floor(Math.random()*8),2+Math.floor(Math.random()*8)]);i=0;ok=0;$("#rc").textContent=0;$("#rmsg").textContent="";$("#ra").disabled=false;t0=performance.now();clearInterval(tm);tm=setInterval(()=>{const e=$("#rt");if(!e){clearInterval(tm);return}e.textContent=fmt((performance.now()-t0)/1000,1)},100);next()};
+ $("#ra").onkeydown=e=>{if(e.key!=="Enter"||$("#ra").value==="")return;const[a,b]=qs[i];if(+$("#ra").value===a*b){ok++;$("#rc").textContent=ok;$("#rmsg").textContent="To'g'ri!"}else $("#rmsg").textContent=`Xato: ${a} × ${b} = ${a*b}`;i++;next()}};
+</script>
+<script src="generator.js"></script>
+<script src="lessons-sonlar.js"></script>
+<script src="lessons-algebra.js"></script>
+<script src="lessons-geometriya.js"></script>
+<script src="lessons-boshqa.js"></script>
+<script src="lessons-yuqori.js"></script>
+<script>
+{
+const SEC=[
+{id:"sonlar",t:"Sonlar",s:"123",c:"#8fd0ff",d:"Sanashdan kasrlar, foizlar va tub sonlargacha.",g:[
+ ["Asoslar",[["sanash","Sanash va o'rin qiymati","1-sinf"],["juft-toq","Juft va toq sonlar","1–2-sinf"],["qoshish","Qo'shish","1-sinf"],["ayirish","Ayirish","1-sinf"],["karra-jadvali","Karra jadvali","2–3-sinf"],["bolish","Bo'lish","3-sinf"],["yaxlitlash","Yaxlitlash","4-sinf"],["rim","Rim raqamlari","3-sinf"]]],
+ ["Kasrlar va foizlar",[["kasrlar","Kasrlar","3–5-sinf"],["onli-kasrlar","O'nli kasrlar","5-sinf"],["foizlar","Foizlar","5–6-sinf"],["nisbat","Nisbat va proporsiya","6-sinf"]]],
+ ["Sonlar xossalari",[["tub-sonlar","Tub sonlar","5-sinf"],["ekub-ekuk","EKUB va EKUK","5-sinf"],["bolinish","Bo'linish belgilari","5-sinf"],["manfiy","Manfiy sonlar","6-sinf"],["daraja","Daraja va ildiz","7-sinf"]]]]},
+{id:"algebra",t:"Algebra",s:"x²",c:"#ff9ec4",d:"Noma'lumni topish — eng zo'r boshqotirma.",g:[
+ ["Asoslar",[["algebra-nima","Algebra nima?","6–7-sinf"],["ozgaruvchi","O'zgaruvchilar va ifodalar","6-sinf"],["soddalashtirish","Ifodalarni soddalashtirish","7-sinf"]]],
+ ["Tenglamalar",[["chiziqli-tenglama","Chiziqli tenglamalar","6–7-sinf"],["togri-chiziq","To'g'ri chiziq: y = kx + b","7-sinf"],["sistema","Tenglamalar sistemasi","7–8-sinf"],["tengsizlik","Tengsizliklar","8-sinf"],["kvadrat-tenglama","Kvadrat tenglamalar","8-sinf"]]],
+ ["Murakkabroq",[["kophad","Ko'phadlar","7-sinf"],["funksiya","Funksiyalar","7–9-sinf"],["progressiya","Progressiyalar","9-sinf"],["logarifm","Logarifmlar","10-sinf"]]],
+ ["10–11-sinf tenglamalari",[["modulli-tenglama","Modulli tenglamalar","9–10-sinf"],["irratsional-tenglama","Irratsional tenglamalar","10-sinf"],["korsatkichli-tenglama","Ko'rsatkichli tenglamalar","10–11-sinf"],["logarifmik-tenglama","Logarifmik tenglamalar","10–11-sinf"],["trigonometrik-tenglama","Trigonometrik tenglamalar","10-sinf"]]]]},
+{id:"geometriya",t:"Geometriya",s:"△",c:"#a8e6a1",d:"Shakllar, burchaklar, yuza va hajm.",g:[
+ ["Asoslar",[["nuqta-chiziq","Nuqta, chiziq, tekislik","5-sinf"],["burchaklar","Burchaklar","5-sinf"],["simmetriya","Simmetriya","6-sinf"]]],
+ ["Shakllar",[["uchburchak","Uchburchaklar","5–7-sinf"],["pifagor","Pifagor teoremasi","8-sinf"],["tortburchak","To'rtburchaklar","5–8-sinf"],["aylana","Aylana va doira","6-sinf"]]],
+ ["O'lchash",[["perimetr","Perimetr","3–5-sinf"],["yuza","Yuza","4–6-sinf"],["hajm","Hajm","5–6-sinf"],["koordinata","Koordinatalar","6-sinf"],["trigonometriya","Trigonometriya asoslari","8–9-sinf"]]]]},
+{id:"malumotlar",t:"Ma'lumotlar",s:"x̄",c:"#c9b3ff",d:"Jadval, diagramma, o'rtacha va ehtimollik.",g:[
+ ["Ma'lumot yig'ish",[["malumot-turlari","Ma'lumot turlari","5-sinf"],["diagramma","Jadval va diagrammalar","5–6-sinf"]]],
+ ["Tahlil",[["orta-qiymat","O'rta arifmetik, mediana, moda","6–7-sinf"],["ehtimollik","Ehtimollik","8–9-sinf"],["kombinatorika","Kombinatorika","9-sinf"]]]]},
+{id:"olchovlar",t:"O'lchovlar",s:"sm",c:"#ffb070",d:"Uzunlik, massa, vaqt va harorat.",g:[
+ ["Birliklar",[["uzunlik","Uzunlik: mm, sm, m, km","2–4-sinf"],["massa","Massa: g, kg, t","3-sinf"],["sigim","Sig'im: litr va ml","3-sinf"],["vaqt","Vaqt va soat","2–3-sinf"],["harorat","Harorat","4-sinf"],["aylantirish","Yuza va tezlik birliklari","5-sinf"]]]]},
+{id:"pul",t:"Pul",s:"so'm",c:"#ffd866",d:"Xarid, qaytim, chegirma va bank foizi.",g:[
+ ["Kundalik hisob",[["som","So'm bilan hisoblash","2–3-sinf"],["qaytim","Xarid va qaytim","3-sinf"],["foizlar","Chegirma va foizlar","5–6-sinf"]]],
+ ["Moliyaviy savod",[["bank-foizi","Bank foizi: oddiy va murakkab","9-sinf"],["byudjet","Oilaviy byudjet","7-sinf"]]]]},
+{id:"analiz",t:"Analiz",s:"∫",c:"#9ee7e0",d:"Limit, hosila va integral — sodda tilda.",g:[
+ ["Asoslar",[["limit","Limit","10-sinf"],["hosila","Hosila","10–11-sinf"],["integral","Integral","11-sinf"]]]]},
+{id:"fizika",t:"Fizika",s:"F=ma",c:"#ff8a8a",d:"Matematikani harakat va kuchda ko'ramiz.",g:[
+ ["Mexanika",[["tezlik","Tezlik, vaqt, masofa","5–7-sinf"],["kuch","Kuch va og'irlik","7-sinf"],["energiya","Energiya","8-sinf"],["bosim","Bosim","7-sinf"]]]]}];
+
+const SPECIAL={mundarija:["Mundarija","≡","#f3f0e6","Barcha mavzular bitta sahifada."],generator:["Test generatori","✓","#9ee7e0","Algebra testlari: variantlar va javoblar varag'i."],vazifa:["Uy vazifasi","✉","#ffd866","Ustoz bergan kod bilan vazifani yeching."],tekshirish:["Natijani tekshirish","✔","#c9b3ff","O'quvchi yuborgan natija kodini tekshirish."],boshqotirmalar:["Boshqotirmalar","?","#ffd866","Mantiq va hisobga oid jumboqlar."],oyinlar:["O'yinlar","●●","#8fd0ff","To'rtta qatorda va Karra poygasi."],lugat:["Lug'at","A–Z","#ff9ec4","Matematik atamalar sodda tilda."],mashqlar:["Mashq varaqlari","+−×÷","#a8e6a1","Cheksiz misollar va javoblar."],mashgulotlar:["Mashg'ulotlar","✎","#ffb070","Qo'l bilan bajariladigan topshiriqlar."],oqituvchi:["O'qituvchilar uchun","★","#c9b3ff","Darsda foydalanish bo'yicha maslahatlar."]};
+const NAV=[["mundarija","Mundarija"],["generator","Test generatori"],["vazifa","Uy vazifasi"],...SEC.map(s=>[s.id,s.t]),["boshqotirmalar","Boshqotirmalar"],["oyinlar","O'yinlar"],["lugat","Lug'at"],["mashqlar","Mashq varaqlari"],["mashgulotlar","Mashg'ulotlar"]];
+const TOP={};SEC.forEach(s=>s.g.forEach(g=>g[1].forEach(([id,t,k])=>{if(!TOP[id])TOP[id]={id,t,k,sec:s}})));
+Object.keys(L).forEach(k=>{if(TOP[k])L[k].t=TOP[k].t});
+
+const DICT=[["Natural son","Sanashda ishlatiladigan sonlar: 1, 2, 3, …"],["Butun son","Natural sonlar, ularga qarama-qarshi manfiy sonlar va nol."],["Yig'indi","Qo'shish natijasi: 3 + 4 = 7 da 7 — yig'indi."],["Ayirma","Ayirish natijasi: 9 − 2 = 7 da 7 — ayirma."],["Ko'paytma","Ko'paytirish natijasi: 6 × 5 = 30 da 30 — ko'paytma."],["Bo'linma","Bo'lish natijasi: 12 ÷ 4 = 3 da 3 — bo'linma."],["Qoldiq","Bo'lishdan keyin ortib qolgan qism: 13 ÷ 4 = 3 (qoldiq 1)."],["Surat","Kasr chizig'i ustidagi son: nechta bo'lak olinganini bildiradi."],["Maxraj","Kasr chizig'i ostidagi son: butun nechta teng bo'lakka bo'linganini bildiradi."],["Foiz","Butunning yuzdan bir qismi. Belgisi: %."],["Tub son","Faqat 1 ga va o'ziga bo'linadigan, 1 dan katta son: 2, 3, 5, 7, 11…"],["Murakkab son","Ikkitadan ko'p bo'luvchisi bor son: 4, 6, 8, 9…"],["EKUB","Eng katta umumiy bo'luvchi: berilgan sonlarning hammasini bo'ladigan eng katta son."],["EKUK","Eng kichik umumiy karrali: berilgan sonlarning hammasiga bo'linadigan eng kichik son."],["O'zgaruvchi","Qiymati o'zgarishi mumkin bo'lgan, harf bilan belgilangan son: x, y, a."],["Tenglama","Noma'lumi bor tenglik: 2x + 3 = 11."],["Koeffitsiyent","O'zgaruvchi oldidagi son: 5x da 5."],["Diskriminant","Kvadrat tenglamada D = b² − 4ac. Ildizlar sonini ko'rsatadi."],["Funksiya","Har bir kirish qiymatiga bitta chiqish qiymatini mos qo'yuvchi qoida."],["Progressiya","Ma'lum qoida bo'yicha tuzilgan sonlar ketma-ketligi."],["Logarifm","Berilgan sonni hosil qilish uchun asosni qanday darajaga ko'tarish kerakligi."],["Burchak","Bir nuqtadan chiqqan ikki nur hosil qilgan shakl."],["Perimetr","Shakl atrofining umumiy uzunligi."],["Yuza","Shakl egallagan tekislik qismi. Kvadrat birliklarda o'lchanadi: sm², m²."],["Hajm","Jism egallagan fazo qismi. Kub birliklarda o'lchanadi: sm³, m³."],["Radius","Aylana markazidan aylanadagi nuqtagacha masofa."],["Diametr","Markazdan o'tib, aylananing ikki nuqtasini tutashtiruvchi kesma. Radiusdan 2 marta uzun."],["Katet","To'g'ri burchakli uchburchakda to'g'ri burchakka yopishgan tomon."],["Gipotenuza","To'g'ri burchakli uchburchakda to'g'ri burchak qarshisidagi eng uzun tomon."],["Parallel","Hech qachon kesishmaydigan to'g'ri chiziqlar."],["Perpendikulyar","To'g'ri burchak ostida kesishadigan chiziqlar."],["Simmetriya","Shaklning bir qismi ikkinchisining ko'zgudagi aksi bo'lishi."],["Sinus","To'g'ri burchakli uchburchakda qarshi katetning gipotenuzaga nisbati."],["O'rta arifmetik","Sonlar yig'indisining ular soniga nisbati."],["Mediana","Tartiblangan sonlar qatoridagi o'rtadagi son."],["Moda","Ma'lumotlar orasida eng ko'p uchraydigan qiymat."],["Ehtimollik","Hodisa qanchalik ro'y berishi mumkinligini 0 dan 1 gacha son bilan ifodalash."],["Faktorial","1 dan n gacha bo'lgan natural sonlar ko'paytmasi: 4! = 24."],["Hosila","Funksiyaning o'zgarish tezligi; grafikka urinma qiyaligi."],["Integral","Grafik ostidagi yuza; hosilaga teskari amal."],["Tezlik","Vaqt birligida bosib o'tilgan masofa."]];
+
+const PUZ=[["Bitta g'isht 1 kg va yana yarim g'isht tortadi. Bitta g'isht necha kilogramm?","2 kg. Agar yarim g'isht 1 kg bo'lsa, butun g'isht 1 kg + 1 kg = 2 kg."],["Choynak va piyola birga 11 000 so'm. Choynak piyoladan 10 000 so'm qimmat. Piyola qancha turadi?","500 so'm. Choynak 10 500, piyola 500 — birga 11 000. Ko'pchilik shoshilib «1 000» deydi."],["Ko'ldagi nilufar barglari har kuni ikki baravar ko'payadi va 30 kunda ko'lni to'liq qoplaydi. Ko'lning yarmi qachon qoplangan edi?","29-kuni. Ertasi kuni ikki baravar ko'payib, butun ko'lni qoplaydi."],["Qaysi uchta musbat butun sonning yig'indisi ham, ko'paytmasi ham bir xil?","1, 2 va 3: 1 + 2 + 3 = 6 va 1 × 2 × 3 = 6."],["1 dan 9 gacha sonlarni 3×3 katakka shunday joylangki, har bir qator, ustun va diagonal yig'indisi 15 bo'lsin.","Masalan: 2 7 6 / 9 5 1 / 4 3 8. Markazda doim 5 turadi."],["Uchta mushuk uchta sichqonni 3 daqiqada tutadi. 100 ta sichqonni 100 daqiqada tutish uchun nechta mushuk kerak?","3 ta. Har bir mushuk 3 daqiqada bitta sichqon tutadi, 100 daqiqada esa 3 mushuk 100 ta sichqonni bemalol tutadi."],["Raqamlari yig'indisi 9 ga teng bo'lgan eng katta uch xonali son qaysi?","900. Raqamlar yig'indisi 9 + 0 + 0 = 9."],["Ota 40 yoshda, o'g'li 10 yoshda. Necha yildan keyin ota o'g'lidan uch marta katta bo'ladi?","5 yildan keyin: ota 45, o'g'il 15 yoshda bo'ladi."],["Savatda 5 ta olma bor. Uni 5 bolaga shunday bo'lingki, har biriga bittadan olma tegsin va savatda ham bitta olma qolsin.","Beshinchi bolaga olmani savati bilan birga bering."],["Sakkizta 8 raqamini qo'shish orqali 1000 hosil qiling.","888 + 88 + 8 + 8 + 8 = 1000."]];
+
+const DAILY=[["Bozorda 1 kg olma 12 000 so'm. 2,5 kg olma uchun qancha to'laysiz?","30 000 so'm"],["Avtobus soat 8:45 da jo'nab, 1 soat 35 daqiqa yurdi. U soat nechada yetib keldi?","10:20 da"],["Kvadratning perimetri 36 sm. Uning yuzasi qancha?","81 sm² (tomoni 9 sm)"],["3x + 7 = 25 bo'lsa, x nechaga teng?","x = 6"],["Sinfdagi 28 o'quvchidan 75% i ekskursiyaga bordi. Necha o'quvchi bordi?","21 o'quvchi"],["Uchburchakning ikki burchagi 35° va 65°. Uchinchi burchak necha gradus?","80°"],["Eng kichik ikki xonali tub son qaysi?","11"]];
+
+const tileHTML=(id,t,s,c,d,extra="")=>`<a class="tile" href="#${id}" style="--c:${c}"><span class="sym">${s}</span><b>${t}</b><span>${d}${extra}</span></a>`;
+const count=s=>s.g.reduce((a,g)=>a+g[1].length,0);
+const topicLi=([id,t,k])=>`<li><a href="#${id}">${t}</a><span class="chip${done[id]?" ok":""}">${done[id]?"✓ ":""}${k}</span></li>`;
+const groupsHTML=s=>`<div class="groups">${s.g.map(([h,it])=>`<div class="grp" style="--c:${s.c}"><h3>${h}</h3><ul>${it.map(topicLi).join("")}</ul></div>`).join("")}</div>`;
+
+const doodle=`<svg class="doodle" viewBox="0 0 1300 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="ch"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></defs><g filter="url(#ch)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" font-family="Patrick Hand, cursive">
+<path d="M40 210 L170 210 L40 90 Z" stroke="#a8e6a1"/><path d="M40 192 h18 v18" stroke="#a8e6a1"/><text x="95" y="236" fill="#a8e6a1" stroke="none" font-size="26">a</text><text x="14" y="158" fill="#a8e6a1" stroke="none" font-size="26">b</text><text x="112" y="140" fill="#a8e6a1" stroke="none" font-size="26">c</text>
+<text x="200" y="95" fill="#ffd866" stroke="none" font-size="44">a² + b² = c²</text>
+<circle cx="330" cy="175" r="52" stroke="#8fd0ff"/><path d="M330 175 L382 175" stroke="#8fd0ff"/><circle cx="330" cy="175" r="4" fill="#8fd0ff" stroke="none"/><text x="345" y="166" fill="#8fd0ff" stroke="none" font-size="24">r</text><text x="400" y="232" fill="#8fd0ff" stroke="none" font-size="30">S = πr²</text>
+<path d="M520 225 L720 225 M540 240 L540 30" stroke="#f3f0e6" stroke-width="2.5"/><path d="M560 60 Q640 330 715 60" stroke="#ff9ec4"/><text x="600" y="60" fill="#ff9ec4" stroke="none" font-size="30">y = x²</text>
+<text x="770" y="80" fill="#f3f0e6" stroke="none" font-size="40">7 × 8 = 56</text><text x="790" y="140" fill="#ffb070" stroke="none" font-size="38">½ + ¼ = ¾</text><text x="760" y="205" fill="#c9b3ff" stroke="none" font-size="38">2x + 3 = 11</text><text x="800" y="240" fill="#c9b3ff" stroke="none" font-size="30">x = 4</text>
+<circle cx="1040" cy="140" r="62" stroke="#ffd866"/><path d="M1040 140 L1040 78 M1040 140 L1093 171" stroke="#ffd866"/><path d="M1040 78 A62 62 0 0 1 1093 171 Z" fill="#ffd866" fill-opacity=".3" stroke="none"/><text x="1120" y="110" fill="#ffd866" stroke="none" font-size="30">⅓</text>
+<text x="1150" y="210" fill="#8fd0ff" stroke="none" font-size="40">π ≈ 3,14</text><text x="1180" y="60" fill="#ff9ec4" stroke="none" font-size="38">∑</text></g></svg>`;
+const ledge=`<div class="ledge"><svg viewBox="0 0 190 34" aria-hidden="true"><rect x="4" y="22" width="56" height="10" rx="3" fill="#f3f0e6"/><rect x="70" y="24" width="40" height="8" rx="3" fill="#ffd866"/><rect x="120" y="6" width="66" height="26" rx="4" fill="#3b2a1a"/><rect x="120" y="6" width="66" height="10" rx="4" fill="#c9b79e"/></svg></div>`;
+
+const home=()=>{const all=Object.keys(L),dn=all.filter(k=>done[k]).length,doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5),dq=DAILY[doy%DAILY.length];
+ return`<section class="band hero"><div class="wrap"><h1>Matematika — oson tilda</h1><p>${all.length} ta dars, interaktiv vositalar, o'yinlar va boshqotirmalar. 1-sinfdan 11-sinfgacha, o'zbek tilida.</p></div>${doodle}</section>${ledge}
+<section class="band"><div class="wrap"><div class="tiles">${SEC.map(s=>tileHTML(s.id,s.t,s.s,s.c,s.d,`<br><small>${count(s)} ta mavzu</small>`)).join("")}${Object.entries(SPECIAL).filter(([k])=>!["oqituvchi","mundarija","tekshirish"].includes(k)).map(([k,v])=>tileHTML(k,v[0],v[1],v[2],v[3])).join("")}</div></div></section>
+<section class="band"><div class="wrap cards">
+<div class="card"><h3>Kun masalasi</h3><p style="font-weight:700">${dq[0]}</p><details><summary>Javobni ko'rish</summary>${dq[1]}</details></div>
+<div class="card"><h3>2026 soni haqida</h3><div class="big" style="font-size:38px">2026 = 2 × 1013</div><p style="margin:8px 0 0">1013 — tub son. Kvadratlar yig'indisi sifatida:<br>45² + 1²<br>44² + 9² + 3²<br>43² + 13² + 2² + 2²</p></div>
+<div class="card"><h3>Sizning yutuqlaringiz</h3><div class="big">${dn}/${all.length}</div><p>darsdan o'tildi (test to'liq yechilganda belgilanadi)</p><div class="prog"><i style="width:${dn/all.length*100}%"></i></div><p style="margin-top:14px"><a class="btn" href="#oyinlar">Karra poygasini o'ynash</a></p></div>
+<div class="card"><h3>O'qituvchilar uchun</h3><p>Darsni proyektorda ko'rsating, mashq varaqlarini bir bosishda yarating.</p><a class="btn ghost" href="#oqituvchi">Batafsil</a></div>
+</div></div></section>`};
+
+const secPage=s=>`<section class="band sechead" style="--c:${s.c}"><div class="wrap"><div class="crumb"><a href="#bosh">Bosh sahifa</a></div><h1>${s.t}</h1><p style="font-size:19px;margin:0">${s.d} ${count(s)} ta mavzu.</p></div></section><section class="band"><div class="wrap">${groupsHTML(s)}</div></section>`;
+const crumb=(s,t)=>`<div class="crumb"><a href="#bosh">Bosh sahifa</a> › <a href="#${s.id}">${s.t}</a> › ${t}</div>`;
+const pnHTML=id=>{const s=TOP[id].sec,all=s.g.flatMap(g=>g[1]),i=all.findIndex(x=>x[0]===id),p=all[i-1],n=all[i+1];return`<div class="pn">${p?`<a class="btn ghost" href="#${p[0]}">← ${p[1]}</a>`:"<span></span>"}${n?`<a class="btn ghost" href="#${n[0]}">${n[1]} →</a>`:`<a class="btn ghost" href="#${s.id}">${s.t} bo'limiga →</a>`}</div>`};
+const lessonPage=id=>{const l=L[id],T=TOP[id];return`<section class="band"><div class="wrap">${crumb(T.sec,l.t)}<h1>${l.t}</h1><div class="row"><span class="chip">${T.k}</span><span class="chip${done[id]?" ok":""}" id="dchip">${done[id]?"✓ O'tildi":"Hali o'tilmadi"}</span><button class="ghost" id="projb" style="min-height:34px;padding:4px 12px">Doska rejimi</button></div>${l.html}${PRAC[id]||l.prac?PRACHTML:""}
+<div class="quiz"><h2>O'zingizni sinang</h2>${l.quiz.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}<p id="qsc" style="font-weight:800"></p></div>${pnHTML(id)}</div></section>`};
+const quizInit=id=>{const l=L[id],got=new Set();document.querySelectorAll(".q").forEach(q=>{const i=+q.dataset.i,Q=l.quiz[i];q.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b)return;const j=+b.dataset.j,ok=j===Q[2];b.className=ok?"right":"wrong";if(ok)got.add(i);const w=q.querySelector(".why");w.hidden=false;w.textContent=ok?"To'g'ri! "+Q[3]:"Yana urinib ko'ring.";
+ $("#qsc").textContent=`${got.size}/${l.quiz.length} to'g'ri`;if(got.size===l.quiz.length&&!done[id]){done[id]=1;save();$("#dchip").className="chip ok";$("#dchip").textContent="✓ O'tildi";$("#qsc").textContent+=" — dars o'tildi deb belgilandi!"}}})};
+const head=(k,sub)=>{const v=SPECIAL[k];return`<section class="band sechead" style="--c:${v[2]}"><div class="wrap"><div class="crumb"><a href="#bosh">Bosh sahifa</a></div><h1>${v[0]}</h1><p style="font-size:19px;margin:0">${sub||v[3]}</p></div></section>`};
+
+const PAGES={
+mundarija:()=>head("mundarija",`Barcha ${Object.keys(L).length} ta dars bitta sahifada.`)+`<section class="band"><div class="wrap">${SEC.map(s=>`<h2 style="color:${s.c}"><a href="#${s.id}" style="color:inherit;text-decoration:none">${s.t}</a></h2>${groupsHTML(s)}`).join("")}<h2>Boshqa sahifalar</h2><p>${Object.entries(SPECIAL).filter(([k])=>k!=="mundarija").map(([k,v])=>`<a href="#${k}">${v[0]}</a>`).join(" · ")}</p></div></section>`,
+boshqotirmalar:()=>head("boshqotirmalar","O'ylab ko'ring, keyin javobni oching. Eng oddiy ko'ringan savollarda tuzoq bo'ladi.")+`<section class="band"><div class="wrap cards">${PUZ.map((p,i)=>`<div class="card"><h3>${i+1}-jumboq</h3><p style="font-weight:700">${p[0]}</p><details><summary>Javob</summary>${p[1]}</details></div>`).join("")}</div></section>`,
+oyinlar:()=>head("oyinlar")+`<section class="band"><div class="wrap"><h2 style="margin-top:0">To'rtta qatorda</h2><p>Siz pushti, kompyuter sariq. Ustunni bosing — tosh pastga tushadi. Gorizontal, vertikal yoki diagonal bo'yicha birinchi bo'lib 4 ta toshni qatorga tizgan g'olib.</p><div class="tool two"><div class="c4" id="c4"></div><div class="ctrl"><p class="big" id="c4s" style="font-size:34px;margin:0">Sizning yurishingiz</p><div class="row"><span class="chip">Siz: <b id="c4w">0</b></span><span class="chip">Kompyuter: <b id="c4l">0</b></span></div><div><button id="c4r">Yangi o'yin</button></div></div></div><h2>Karra poygasi</h2><div class="tool">${raceHTML}</div></div></section>`,
+lugat:()=>head("lugat",`${DICT.length} ta atama sodda tilda.`)+`<section class="band"><div class="wrap"><input type="search" id="dq" placeholder="Atamani qidiring…" aria-label="Lug'atdan qidirish" style="width:min(420px,100%)"><dl class="dict" id="dl"></dl></div></section>`,
+mashqlar:()=>head("mashqlar","Misollar har safar yangidan tuziladi. Javoblarni yashirib, o'zingizni sinang.")+`<section class="band"><div class="wrap"><div class="tool"><div class="flds"><div class="fld"><label for="wo">Amal</label><select id="wo"><option value="+">Qo'shish</option><option value="−">Ayirish</option><option value="×">Ko'paytirish</option><option value="÷">Bo'lish</option><option value="m">Aralash</option></select></div><div class="fld"><label for="wl">Daraja</label><select id="wl"><option value="1">Oson (10 gacha)</option><option value="2" selected>O'rta (100 gacha)</option><option value="3">Qiyin (1000 gacha)</option></select></div></div><div class="row"><button id="wn">Yangi varaq</button><button class="ghost" id="wa">Javoblarni ko'rsatish</button><button class="ghost" id="wc">Nusxa olish</button></div></div><div class="ws" id="ws"></div></div></section>`,
+mashgulotlar:()=>head("mashgulotlar")+`<section class="band"><div class="wrap cards">${[["Qog'oz transportir","Doira shaklidagi qog'ozni ikki, to'rt, sakkiz marta buklang. Buklangan chiziqlar 180°, 90° va 45° burchaklarni beradi. Xonadagi burchaklarni o'lchang.","burchaklar"],["Uydagi kasrlar","Non yoki olmani teng bo'laklarga bo'ling. Har bir bo'lakni kasr bilan yozing va ikki bo'lakning yig'indisini toping.","kasrlar"],["Bozor tadqiqoti","Uchta mahsulotning narxini ikki hafta yozib boring. Narx necha foizga o'zgarganini hisoblang.","foizlar"],["Qadam bilan o'lchash","Bir qadamingiz uzunligini o'lchang. Hovli uzunligini qadamlab, metrga aylantiring.","uzunlik"],["Oila bo'yi","Oila a'zolarining bo'yini yozing, o'rta arifmetik va medianani toping.","orta-qiymat"],["3-4-5 arqon","Arqonga 12 ta teng tugun bog'lang va 3-4-5 uchburchak yasang. To'g'ri burchak hosil bo'lishini tekshiring.","pifagor"],["Tanga tashlash","Tangani 50 marta tashlang va natijalarni yozing. Gerb necha foiz chiqdi?","ehtimollik"],["Hovli xaritasi","Hovlini katakli qog'ozga chizing, har bir buyumga koordinata bering.","koordinata"],["Oila byudjeti","Bir hafta xarajatlarni yozing va ularni turlarga ajratib, foizini hisoblang.","byudjet"]].map(([t,d,l])=>`<div class="card"><h3>${t}</h3><p>${d}</p><a href="#${l}">Tegishli dars →</a></div>`).join("")}</div></section>`,
+oqituvchi:()=>head("oqituvchi")+`<section class="band"><div class="wrap cards"><div class="card"><h3>Proyektorda</h3><p>Har bir darsdagi interaktiv vositani doskaga chiqaring. O'quvchilar slayderlarni o'zlari surib, natijani oldindan taxmin qilsin.</p></div><div class="card"><h3>Mashq varaqlari</h3><p>Har bir o'quvchiga boshqa variant kerakmi? «Yangi varaq» tugmasini bosing — misollar har safar yangidan tuziladi.</p><a href="#mashqlar">Varaq yaratish →</a></div><div class="card"><h3>Dars oxirida</h3><p>«O'zingizni sinang» bo'limidagi savollarni butun sinf bilan birga yeching.</p></div><div class="card"><h3>Darsni boshlash</h3><p>Bosh sahifadagi «Kun masalasi» yoki boshqotirmalardan biri bilan sinfni qiziqtiring.</p><a href="#boshqotirmalar">Boshqotirmalar →</a></div></div></section>`};
+
+const pageInit={
+oyinlar(){const B=[...Array(6)].map(()=>Array(7).fill(0));let over=false,sc={w:0,l:0};try{sc=JSON.parse(localStorage.getItem("mz-c4")||'{"w":0,"l":0}')}catch(e){}
+ const board=$("#c4");board.innerHTML=[...Array(42)].map((_,i)=>`<button data-c="${i%7}" data-r="${Math.floor(i/7)}" aria-label="${i%7+1}-ustun"></button>`).join("");
+ const paint=()=>{[...board.children].forEach(b=>{const v=B[b.dataset.r][b.dataset.c];b.className=v?"p"+v:""});$("#c4w").textContent=sc.w;$("#c4l").textContent=sc.l};
+ const drop=(c,p)=>{for(let r=5;r>=0;r--)if(!B[r][c]){B[r][c]=p;return r}return-1};
+ const line=(r,c,p)=>{for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){const cells=[[r,c]];for(const s of[1,-1]){let R=r+dr*s,C=c+dc*s;while(R>=0&&R<6&&C>=0&&C<7&&B[R][C]===p){cells.push([R,C]);R+=dr*s;C+=dc*s}}if(cells.length>=4)return cells}return null};
+ const valid=()=>[0,1,2,3,4,5,6].filter(c=>!B[0][c]);
+ const ai=()=>{const v=valid();for(const p of[2,1])for(const c of v){const r=drop(c,p),w=line(r,c,p);B[r][c]=0;if(w)return c}
+  const safe=v.filter(c=>{const r=drop(c,2);let bad=false;if(r>0){B[r-1][c]=1;bad=!!line(r-1,c,1);B[r-1][c]=0}B[r][c]=0;return!bad});return(safe.length?safe:v).map(c=>[c,Math.abs(3-c)+Math.random()*1.6]).sort((a,b)=>a[1]-b[1])[0][0]};
+ const end=(cells,msg)=>{over=true;if(cells)cells.forEach(([r,c])=>board.children[r*7+c].classList.add("win"));$("#c4s").textContent=msg;try{localStorage.setItem("mz-c4",JSON.stringify(sc))}catch(e){}};
+ board.onclick=e=>{const b=e.target.closest("button");if(!b||over)return;const c=+b.dataset.c,r=drop(c,1);if(r<0)return;let w=line(r,c,1);paint();if(w){sc.w++;paint();return end(w,"Siz yutdingiz!")}if(!valid().length)return end(null,"Durrang!");over=true;
+  $("#c4s").textContent="Kompyuter o'ylayapti…";setTimeout(()=>{over=false;const k=ai(),r2=drop(k,2);w=line(r2,k,2);paint();if(w){sc.l++;paint();return end(w,"Kompyuter yutdi")}if(!valid().length)return end(null,"Durrang!");$("#c4s").textContent="Sizning yurishingiz"},350)};
+ $("#c4r").onclick=()=>{B.forEach(r=>r.fill(0));over=false;$("#c4s").textContent="Sizning yurishingiz";paint()};paint();raceInit()},
+lugat(){const draw=()=>{const q=$("#dq").value.trim().toLowerCase();const it=DICT.filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));$("#dl").innerHTML=it.length?it.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join(""):"<p>Hech narsa topilmadi.</p>"};$("#dq").oninput=draw;draw()},
+mashqlar(){let show=false,rows=[];const R=n=>1+Math.floor(Math.random()*n);
+ const gen=()=>{const lv=+$("#wl").value,mx=[0,10,100,1000][lv],mm=[0,10,12,25][lv];rows=[...Array(24)].map(()=>{let op=$("#wo").value;if(op==="m")op="+−×÷"[R(4)-1];let a,b,c;if(op==="+"){a=R(mx);b=R(mx);c=a+b}else if(op==="−"){a=R(mx);b=R(mx);if(b>a)[a,b]=[b,a];c=a-b}else if(op==="×"){a=R(mm);b=R(lv===1?10:mm);c=a*b}else{b=R(lv===1?9:mm-1)+1;c=R(lv===1?10:mm);a=b*c}return[a,op,b,c]});draw()};
+ const draw=()=>{$("#ws").innerHTML=rows.map(([a,o,b,c],i)=>`<div>${i+1}) ${a} ${o} ${b} = ${show?`<em>${c}</em>`:"____"}</div>`).join("");$("#wa").textContent=show?"Javoblarni yashirish":"Javoblarni ko'rsatish"};
+ $("#wn").onclick=gen;$("#wo").onchange=$("#wl").onchange=gen;$("#wa").onclick=()=>{show=!show;draw()};
+ $("#wc").onclick=async()=>{const t=rows.map(([a,o,b,c],i)=>`${i+1}) ${a} ${o} ${b} = ${show?c:"____"}`).join("\n");try{await navigator.clipboard.writeText(t);$("#wc").textContent="Nusxa olindi"}catch(e){$("#wc").textContent="Nusxa olinmadi"}setTimeout(()=>{const w=$("#wc");if(w)w.textContent="Nusxa olish"},1800)};gen()}};
+
+const PRAC={"algebra-nima":"a","chiziqli-tenglama":"ab",sistema:"c",tengsizlik:"d","kvadrat-tenglama":"ef",kophad:"k",ozgaruvchi:"k",progressiya:"ij",logarifm:"h",daraja:"g",foizlar:"p",kasrlar:"q"};
+const PRACHTML=`<div class="tool" id="prac"><h2 style="margin:0">Mashq qiling</h2><p style="margin:0;color:var(--mute)">Misollar cheksiz — har safar yangisi chiqadi. Ikki marta xato qilsangiz, javob ko'rsatiladi.</p><div class="big" id="xq" style="font-size:clamp(26px,4vw,40px)"></div><div class="row"><input type="text" id="xa" autocomplete="off" style="max-width:16em" aria-label="Javob"><button id="xc">Tekshirish</button><button class="ghost" id="xn">Yangi misol</button></div><p id="xm" style="margin:0;font-weight:800;min-height:1.6em"></p><div class="row"><span class="chip">Ketma-ket to'g'ri: <b id="xs">0</b></span><span class="chip">Jami to'g'ri: <b id="xt">0</b></span></div></div>`;
+const pracInit=codes=>{let it,st=0,tot=0,tries=0;const next=()=>{const c=codes[Math.floor(Math.random()*codes.length)];it=GEN.T[c].m(GEN.R(Math.floor(Math.random()*4294967295)));$("#xq").textContent=it.q;$("#xa").value="";$("#xa").placeholder=it.h?"masalan: "+it.h:"javob";$("#xm").textContent="";tries=0};
+ const chk=()=>{if(!$("#xa").value.trim())return;if(GEN.check(it,$("#xa").value)){st++;tot++;$("#xm").style.color="var(--g)";$("#xm").textContent="To'g'ri! Barakalla.";$("#xs").textContent=st;$("#xt").textContent=tot;setTimeout(()=>{if($("#xq"))next()},900)}else{tries++;st=0;$("#xs").textContent=0;$("#xm").style.color="var(--r)";$("#xm").textContent=tries>=2?`To'g'ri javob: ${GEN.show(it)}`:"Xato, yana urinib ko'ring."}};
+ $("#xc").onclick=chk;$("#xa").onkeydown=e=>{if(e.key==="Enter")chk()};$("#xn").onclick=next;next()};
+const proj=()=>{const on=document.body.classList.toggle("proj");$("#projb").textContent=on?"Doska rejimidan chiqish":"Doska rejimi";try{if(on){const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}};
+let DL=null;(async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use("downloads")}catch(e){}})();
+const SITE="https://claude.ai/artifact/T4vjbMvgbb7JBCMnYdrbWB";
+const KEYRE=/^([a-r]+)-(\d+)-(\d+)$/;
+const topicNames=c=>[...new Set(c.split(""))].filter(x=>GEN.T[x]).map(x=>GEN.T[x].t).join(", ");
+Object.assign(PAGES,{
+generator:()=>head("generator","Mavzularni tanlang — sayt har bir variant uchun yangi misollar va javoblar varag'ini tuzadi. Chop etish yoki uy vazifasi sifatida berish mumkin.")+`<section class="band"><div class="wrap"><div class="tool"><b>Mavzular</b><div class="topics" id="gt">${Object.entries(GEN.T).map(([c,t])=>`<label class="tp"><input type="checkbox" value="${c}"${"ace".includes(c)?" checked":""}> ${t.t} <small>${t.k}-sinf</small></label>`).join("")}</div><div class="flds"><div class="fld"><label for="gn">Har bir variantda savollar <output id="gno">10</output></label><input type="range" id="gn" min="4" max="30" value="10"></div><div class="fld"><label for="gv">Variantlar soni <output id="gvo">2</output></label><input type="range" id="gv" min="1" max="8" value="2"></div><div class="fld"><label for="gh">Sarlavha</label><input type="text" id="gh" value="Algebra. Nazorat ishi"></div></div><div class="row"><button id="gg">Yangi test yaratish</button><button class="ghost" id="gd">Chop etish uchun yuklab olish</button><button class="ghost" id="gc">Matnni nusxalash</button><button class="ghost" id="gw">Uy vazifasi qilib berish</button></div><p id="gmsg" style="margin:0;font-weight:700"></p><div id="gwbox"></div></div><div id="gout"></div></div></section>`,
+vazifa:()=>head("vazifa")+`<section class="band"><div class="wrap"><div class="tool"><label for="vk" style="font-weight:800">Vazifa kodi</label><div class="row"><input type="text" id="vk" placeholder="masalan: ace-48213-10" style="max-width:18em" autocomplete="off"><button id="vgo">Ochish</button></div><p id="vkm" style="margin:0;color:var(--r);font-weight:700"></p><p style="margin:0;color:var(--mute)">Kodni ustozingiz beradi. Yechib bo'lgach, sizga natija kodi chiqadi — uni ustozingizga yuborasiz.</p></div></div></section>`,
+tekshirish:()=>head("tekshirish")+`<section class="band"><div class="wrap"><div class="tool"><div class="flds"><div class="fld"><label for="tk">Vazifa kodi</label><input type="text" id="tk" placeholder="ace-48213-10" autocomplete="off"></div><div class="fld"><label for="tn">O'quvchi ismi</label><input type="text" id="tn" autocomplete="off"></div><div class="fld"><label for="tc">Natija kodi</label><input type="text" id="tc" placeholder="8-H1A7" autocomplete="off"></div></div><div><button id="tb">Tekshirish</button></div><div id="tr"></div></div><p>Ism o'quvchi vazifada yozgan ko'rinishda bo'lishi kerak (katta-kichik harf farq qilmaydi). Kod ball, ism va vazifaga bog'langan — o'quvchi ballni o'zgartirsa, kod mos kelmaydi.</p></div></section>`,
+oqituvchi:()=>head("oqituvchi","Darsga tayyorlanish, nazorat ishi va uy vazifasini tekshirishga ketadigan vaqtni tejash uchun.")+`<section class="band"><div class="wrap cards">
+<div class="card"><h3>Test generatori</h3><p>18 xil algebra mavzusidan (5–11-sinf) istalgan sonli variantli test tuzing. Javoblar varag'i avtomatik. Chop etish uchun faylni yuklab oling.</p><a class="btn" href="#generator">Test tuzish</a></div>
+<div class="card"><h3>Uy vazifasi</h3><p>Generatorda «Uy vazifasi qilib berish» tugmasini bosing — kod va havola chiqadi. Har bir o'quvchiga ismiga qarab o'z varianti tushadi, sayt o'zi tekshiradi.</p><a class="btn ghost" href="#tekshirish">Natija kodini tekshirish</a></div>
+<div class="card"><h3>Doska rejimi</h3><p>Har bir dars sahifasida «Doska rejimi» tugmasi bor: menyu yashirinadi, shrift kattalashadi, ekran to'liq ochiladi. Proyektor va televizor uchun.</p></div>
+<div class="card"><h3>Telegram bot</h3><p>Bot orqali o'quvchilarni guruhlarga bo'lish, vazifa yuborish, avtomatik baholash, topshirmaganlarga eslatma va natijalar jadvalini olish mumkin.</p></div>
+<div class="card"><h3>«Mashq qiling» bloki</h3><p>Algebra darslarida cheksiz mashq bor: o'quvchi uyda o'zi ishlaydi, sayt darhol tekshiradi.</p><a href="#kvadrat-tenglama">Misol: kvadrat tenglamalar →</a></div>
+<div class="card"><h3>Darsni boshlash</h3><p>Bosh sahifadagi «Kun masalasi» yoki boshqotirmalardan biri bilan sinfni qiziqtiring.</p><a href="#boshqotirmalar">Boshqotirmalar →</a></div></div></section>`});
+const vazifaPage=key=>{const[,c,,n]=key.match(KEYRE);return`<section class="band sechead" style="--c:#ffd866"><div class="wrap"><div class="crumb"><a href="#bosh">Bosh sahifa</a> › <a href="#vazifa">Uy vazifasi</a></div><h1>Uy vazifasi</h1><p style="margin:0;font-size:18px">Kod: <b>${esc(key)}</b> · ${Math.min(+n,40)} ta savol · ${esc(topicNames(c))}</p></div></section><section class="band"><div class="wrap"><div class="tool"><label for="vn" style="font-weight:800">Ism va familiyangiz</label><div class="row"><input type="text" id="vn" style="max-width:22em" autocomplete="name"><button id="vb">Boshlash</button></div><p id="vmsg" style="margin:0;font-weight:700;color:var(--r)"></p><p style="margin:0;color:var(--mute);font-size:15px">Har bir o'quvchiga ismiga qarab alohida variant chiqadi. Ismni ustozingizga yozadigan ko'rinishda kiriting.</p></div><div id="vq"></div><div id="vres"></div></div></section>`};
+const vazifaInit=key=>{const[,c,sd,n]=key.match(KEYRE),N=Math.min(+n,40);let qs=[];
+ const submit=()=>{const nm=$("#vn").value.trim();let sc=0;document.querySelectorAll("#vq input").forEach(inp=>{const q=qs[+inp.dataset.i],ok=GEN.check(q,inp.value);if(ok)sc++;inp.disabled=true;inp.style.borderColor=ok?"var(--g)":"var(--r)";const w=inp.nextElementSibling;w.hidden=false;w.textContent=ok?"✓ To'g'ri":"✗ Xato"});$("#vs").remove();const code=GEN.code(nm,key,sc);try{localStorage.setItem("mz-v-"+key+"-"+nm.toLowerCase(),JSON.stringify([sc,qs.length,code]))}catch(e){}
+  $("#vres").innerHTML=`<div class="note" style="margin-top:24px"><div class="big">${sc} / ${qs.length}</div><p>Natija kodingiz: <b class="big" style="font-size:36px">${code}</b></p><p>Shu kodni ismingiz bilan ustozingizga yuboring. Xato qilgan misollaringizni ustoz bilan birga tahlil qiling.</p><button class="ghost" id="vcp">Nusxalash</button></div>`;$("#vcp").onclick=async()=>{try{await navigator.clipboard.writeText(`${nm} — vazifa ${key} — natija kodi: ${code}`);$("#vcp").textContent="Nusxa olindi"}catch(e){$("#vcp").textContent="Nusxa olinmadi"}};$("#vres").scrollIntoView({behavior:"smooth"})};
+ const start=()=>{const nm=$("#vn").value.trim();if(nm.length<3){$("#vmsg").textContent="Ism va familiyangizni to'liq yozing.";return}let saved=null;try{saved=JSON.parse(localStorage.getItem("mz-v-"+key+"-"+nm.toLowerCase()))}catch(e){}if(saved){$("#vn").disabled=true;$("#vb").hidden=true;$("#vres").innerHTML=`<div class="note"><b>Siz bu vazifani topshirgansiz.</b><div class="big">${saved[0]} / ${saved[1]}</div><p>Natija kodingiz: <b class="big" style="font-size:36px">${esc(saved[2])}</b></p></div>`;return}qs=GEN.build(c,(+sd^GEN.hash(nm.toLowerCase()))>>>0,N);$("#vq").innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q.q)}</p><input type="text" data-i="${i}" placeholder="${q.h?"masalan: "+esc(q.h):"javob"}" style="max-width:18em" autocomplete="off" aria-label="${i+1}-savol javobi"><p class="why" hidden></p></div>`).join("")+`<button id="vs">Topshirish</button>`;$("#vn").disabled=true;$("#vb").hidden=true;$("#vmsg").textContent="";$("#vs").onclick=submit};
+ $("#vb").onclick=start;$("#vn").onkeydown=e=>{if(e.key==="Enter")start()}};
+Object.assign(pageInit,{
+generator(){let seed=1,vars=[];const sel=()=>[...document.querySelectorAll("#gt input:checked")].map(i=>i.value).join("");
+ const make=()=>{const c=sel(),n=+$("#gn").value,v=+$("#gv").value;$("#gno").textContent=n;$("#gvo").textContent=v;$("#gwbox").innerHTML="";if(!c){$("#gout").innerHTML="<p>Kamida bitta mavzu tanlang.</p>";vars=[];return}vars=[...Array(v)].map((_,i)=>GEN.build(c,seed+i*7919,n));
+  $("#gout").innerHTML=`<div class="cards">${vars.map((qs,i)=>`<div class="card"><h3>${i+1}-variant</h3><ol>${qs.map(q=>`<li>${esc(q.q)}</li>`).join("")}</ol></div>`).join("")}</div><details><summary>Javoblar varag'i (ustoz uchun)</summary><div class="cards">${vars.map((qs,i)=>`<div><h3>${i+1}-variant</h3><ol>${qs.map(q=>`<li>${esc(GEN.show(q))}</li>`).join("")}</ol></div>`).join("")}</div></details>`};
+ const newSeed=()=>{seed=1+Math.floor(Math.random()*99998);make()};
+ const text=()=>vars.map((qs,i)=>`${i+1}-VARIANT\n`+qs.map((q,j)=>`${j+1}) ${q.q}`).join("\n")).join("\n\n")+"\n\nJAVOBLAR\n"+vars.map((qs,i)=>`${i+1}-variant: `+qs.map((q,j)=>`${j+1}) ${GEN.show(q)}`).join("  ")).join("\n");
+ const doc=()=>{const t=esc($("#gh").value||"Test");return`<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><title>${t}</title><style>body{font:17px/1.55 Arial,sans-serif;margin:28px;color:#111}h1{font-size:22px;margin:0 0 4px}.v{page-break-after:always}.v:last-child{page-break-after:auto}.f{display:flex;gap:30px;margin:6px 0 14px;font-size:15px}ol li{margin:10px 0}</style></head><body>${vars.map((qs,i)=>`<div class="v"><h1>${t} — ${i+1}-variant</h1><div class="f"><span>F.I.Sh: ____________________</span><span>Sinf: ______</span><span>Sana: ________</span></div><ol>${qs.map(q=>`<li>${esc(q.q)} &nbsp;&nbsp; Javob: ______________</li>`).join("")}</ol></div>`).join("")}<div class="v"><h1>Javoblar varag'i</h1>${vars.map((qs,i)=>`<h2 style="font-size:18px">${i+1}-variant</h2><ol>${qs.map(q=>`<li>${esc(GEN.show(q))}</li>`).join("")}</ol>`).join("")}<p style="font-size:13px;color:#666">MatemUz test generatori</p></div></body></html>`};
+ $("#gg").onclick=newSeed;["#gn","#gv"].forEach(s=>$(s).oninput=make);$("#gt").onchange=make;
+ $("#gc").onclick=async()=>{if(!vars.length)return;try{await navigator.clipboard.writeText(text());$("#gmsg").textContent="Nusxa olindi — Word yoki Telegramga joylashtiring."}catch(e){$("#gmsg").textContent="Nusxa olinmadi."}};
+ $("#gd").onclick=async()=>{if(!vars.length)return;if(!DL){$("#gmsg").textContent="Bu ko'rinishda yuklab olish ishlamaydi — «Matnni nusxalash» tugmasidan foydalaning.";return}try{await DL.save({filename:"matemuz-test.html",data:doc()});$("#gmsg").textContent="Fayl saqlandi. Uni brauzerda ochib, chop eting (Ctrl+P)."}catch(e){$("#gmsg").textContent="Yuklab olinmadi."}};
+ $("#gw").onclick=()=>{const c=sel();if(!c)return;const key=`${c}-${seed}-${$("#gn").value}`,link=`${SITE}#vazifa-${key}`;$("#gwbox").innerHTML=`<div class="note"><b>Vazifa kodi:</b> <span class="big" style="font-size:30px">${key}</span><br>Havola: <code>${link}</code><p style="margin:8px 0 0">O'quvchilar havolani ochadi yoki «Uy vazifasi» sahifasiga kodni kiritadi. Har biriga ismiga qarab alohida variant chiqadi. Yechib bo'lgach, ular sizga natija kodini yuboradi — uni «Natijani tekshirish» sahifasida tekshirasiz.</p><div class="row" style="margin-top:8px"><button class="ghost" id="gwc">Xabarni nusxalash</button></div></div>`;$("#gwc").onclick=async()=>{try{await navigator.clipboard.writeText(`Uy vazifasi (MatemUz): ${link}\nKod: ${key}\nYechib bo'lgach, natija kodini menga yuboring.`);$("#gwc").textContent="Nusxa olindi"}catch(e){$("#gwc").textContent="Nusxa olinmadi"}}};
+ newSeed()},
+vazifa(){const go=()=>{const k=$("#vk").value.trim().toLowerCase();if(KEYRE.test(k))location.hash="vazifa-"+k;else $("#vkm").textContent="Kod noto'g'ri. Ustozingiz bergan kodni aynan kiriting."};$("#vgo").onclick=go;$("#vk").onkeydown=e=>{if(e.key==="Enter")go()}},
+tekshirish(){$("#tb").onclick=()=>{const k=$("#tk").value.trim().toLowerCase(),nm=$("#tn").value,c=$("#tc").value.trim().toUpperCase(),m=c.match(/^(\d+)-/);if(!m||!KEYRE.test(k)||!nm.trim()){$("#tr").innerHTML="<p>Uchala maydonni to'liq to'ldiring.</p>";return}const ok=GEN.code(nm,k,+m[1])===c,n=Math.min(+k.split("-")[2],40);$("#tr").innerHTML=ok?`<div class="big" style="color:var(--g)">✓ Haqiqiy: ${m[1]} / ${n}</div>`:`<div class="big" style="color:var(--r);font-size:34px">✗ Kod mos kelmadi</div><p>Ism, vazifa kodi yoki natija kodi noto'g'ri yozilgan bo'lishi mumkin.</p>`}}});
+
+const route=()=>{document.body.classList.remove("proj");const id=decodeURIComponent(location.hash.slice(1))||"bosh";const sec=SEC.find(s=>s.id===id);let h,init=null,act=id,title="";
+ if(sec){h=secPage(sec);title=sec.t}else if(L[id]&&TOP[id]){h=lessonPage(id);init=()=>{if(L[id].tool)toolInit(L[id]);if(L[id].init)L[id].init();quizInit(id);if(PRAC[id]||L[id].prac)pracInit(PRAC[id]||L[id].prac);$("#projb").onclick=proj};act=TOP[id].sec.id;title=L[id].t}else if(PAGES[id]){h=PAGES[id]();init=pageInit[id];title=SPECIAL[id][0]}else if(/^vazifa-[a-r]+-\d+-\d+$/.test(id)){h=vazifaPage(id.slice(7));init=()=>vazifaInit(id.slice(7));act="vazifa";title="Uy vazifasi"}else{h=home();act=""}
+ $("#app").innerHTML=h;$("#nav").innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class="${k===act?"on":""}">${t}</a>`).join("");
+ try{if(init)init()}catch(e){console.error(e)}window.scrollTo(0,0);document.title=(title?title+" · ":"")+"MatemUz";
+ const on=$("#nav .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"})};
+addEventListener("hashchange",route);route();
+
+const IDX=[...Object.values(TOP).map(t=>({h:"#"+t.id,t:t.t,s:t.sec.t+" · "+t.k})),...SEC.map(s=>({h:"#"+s.id,t:s.t,s:"Bo'lim"})),...Object.entries(SPECIAL).map(([k,v])=>({h:"#"+k,t:v[0],s:"Sahifa"})),...DICT.map(([t,d])=>({h:"#lugat",t,s:"Lug'at: "+d}))];
+const q=$("#q"),res=$("#res");
+q.oninput=()=>{const v=q.value.trim().toLowerCase();if(!v){res.style.display="none";return}const m=IDX.filter(x=>x.t.toLowerCase().includes(v)||x.s.toLowerCase().includes(v)).slice(0,10);res.innerHTML=m.length?m.map(x=>`<a href="${x.h}">${esc(x.t)}<br><small>${esc(x.s)}</small></a>`).join(""):`<a href="#mundarija">Topilmadi. Mundarijani ko'ring<br><small>${esc(q.value)}</small></a>`;res.style.display="block"};
+res.onclick=()=>{res.style.display="none";q.value=""};
+document.addEventListener("click",e=>{if(!e.target.closest(".srch"))res.style.display="none"});
+}
+</script>
+</body>
+</html>
